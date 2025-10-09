@@ -1,6 +1,8 @@
-package com.victor.crud_pizzaria.infrastructure.entitys.repository;
+package com.victor.crud_pizzaria.infrastructure.entitys;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.Set;
 
 @Getter
 @Setter
@@ -11,8 +13,8 @@ import lombok.*;
 @Entity
 public class User {
 
-    @id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(name = "email", unique = true)
@@ -20,4 +22,7 @@ public class User {
 
     @Column(name = "name")
     private String name;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Address> addresses;
 }

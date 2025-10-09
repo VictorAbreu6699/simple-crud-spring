@@ -1,4 +1,4 @@
-package com.victor.crud_pizzaria.infrastructure.entitys.repository;
+package com.victor.crud_pizzaria.infrastructure.entitys;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -11,8 +11,8 @@ import lombok.*;
 @Entity
 public class Address {
 
-    @id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(name = "street")
@@ -26,5 +26,5 @@ public class Address {
 
     @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id")
-    private Integer user_id;
+    private User user;
 }
